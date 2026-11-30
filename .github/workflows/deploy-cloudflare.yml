@@ -32,7 +32,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/portal-publish"
           git archive "$GITHUB_SHA" | tar -x -C "$RUNNER_TEMP/portal-publish"
           rm -rf "$RUNNER_TEMP/portal-publish/.codex" "$RUNNER_TEMP/portal-publish/.github"
-          rm -f "$RUNNER_TEMP/portal-publish/AGENTS.md"
+          rm -f "$RUNNER_TEMP/portal-publish/AGENTS.md" "$RUNNER_TEMP/portal-publish/PORTAL_PUBLISH_RULES.md"
       - name: Deploy
         working-directory: ${{ runner.temp }}/portal-publish
         env:

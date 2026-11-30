@@ -31,7 +31,7 @@
    mkdir -p "$OUT"
    git archive "$SHA" | tar -x -C "$OUT"       # push 済みの main だけを取り出す
    # 公開しないもの（AI 向けのルールや設定）を除く
-   rm -f  "$OUT/AGENTS.md"
+   rm -f  "$OUT/AGENTS.md" "$OUT/PORTAL_PUBLISH_RULES.md"
    rm -rf "$OUT/.codex"
    # 取り出したフォルダーの中で実行する。そこにある wrangler.toml（D1 の設定）と
    # functions/（ログイン機能）が、そのコミットのものとして一緒に上がる
@@ -70,5 +70,5 @@
 
 - コミットしていない手元のファイルを、Cloudflare に直接上げる（GitHub と中身がずれる）。
 - GitHub だけ、または Cloudflare だけを更新して終える（必ず両方）。
-- `AGENTS.md`、`.codex/` を Cloudflare に上げる。
+- `AGENTS.md`、`PORTAL_PUBLISH_RULES.md`、`.codex/` を Cloudflare に上げる（このファイルには連絡先が書かれている）。
 - ポータル LP（`about-ia/index.html` など）を、Label Drop のビルドで上書きする。
