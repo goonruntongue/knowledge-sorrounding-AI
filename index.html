@@ -79,13 +79,9 @@
       .hero-orb--glow { --orb-opacity:.12; }
       .hero-orb--image { --orb-opacity:.408; }
       .menu a { min-height:280px; }
-      .card-illustration { position:relative; z-index:0; height:150px; margin-bottom:-2.4rem; }
-      .card-illustration img { transform-origin:center bottom; }
-    }
-    @media (max-width:640px) and (hover:none) and (pointer:coarse) {
-      .card-illustration img { transform:scale(1.4); transform-origin:center bottom; }
-      /* この絵は枠いっぱいに描かれているので、少し持ち上げて下の説明文にかからないようにする */
-      .card-illustration--website img { transform:translateY(-42px) scale(1.1); }
+      /* スマホでは絵をカードの幅いっぱい（縦横比はそのまま）に出す。拡大はせず、カードの枠からはみ出さないようにする */
+      .card-illustration { position:relative; z-index:0; display:block; height:auto; margin-bottom:.35rem; }
+      .card-illustration img, .card-illustration--website img { width:100%; height:auto; transform:none; }
     }
     /* ホーム画面に追加したアプリ（PWA）では、起動直後にアニメーションが進まず、本文が透明のまま止まって真っ黒に見えることがある。アプリでは現れる演出をしない */
     @media (display-mode:standalone) {
