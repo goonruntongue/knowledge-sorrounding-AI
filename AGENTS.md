@@ -18,5 +18,5 @@ Codex と Claude Code が同じリポジトリで交互に作業する。正し�
 - 区切りがついたら、その場でコミットして `git push origin main` する。書き換えたままのファイルや、push していないコミットを残して作業を終えない。push できないときは、その旨と残っている変更をユーザーに伝える。
 - ファイルは名指しで `git add` する（`git add -A` や `git add .` は使わない）。`.gitignore` にあるものは入れない。
 - 編集用の元素材（PSD・PPTX・加工前の画像・動画の作業一式など）や、個人の情報が写ったスクリーンショットは、リポジトリの外の `knowledge-sorrounding-AI-materials` フォルダー（作業フォルダと同じ階層）に、同じフォルダー構成で置く。シミュレーター内の名前は架空にする。
-- Cloudflare Pages には、push 済みのコミットだけを出す（手順は PORTAL_PUBLISH_RULES.md）。出す直前にもう一度 `git fetch` し、`origin/main` が出すコミットのままか確かめる。
+- Cloudflare Pages には、push 済みのコミットだけを出す（手順は PORTAL_PUBLISH_RULES.md）。自動デプロイの実行結果と反映を確認する。手動で出す場合は、直前に `git fetch` し、`origin/main` が出すコミットのままか確かめる。
 - 別の作業フォルダー（git worktree）を使ったときは、push とデプロイが済んだら `git worktree remove` で片付ける。

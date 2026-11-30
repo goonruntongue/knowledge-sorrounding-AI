@@ -13,7 +13,7 @@
 | **Cloudflare Pages**（プロジェクト `knowledge-surrounding-ai`） | `origin/main` と**同じコミット**から、公開しないファイルを除いたもの | https://knowledge-surrounding-ai.pages.dev/ |
 
 - 今後の本番は Cloudflare。GitHub Pages は、止めるとユーザーが決めるまで並行して残す。
-- Cloudflare への反映は**手動**（GitHub 連携の自動デプロイは使わない）。「ポータルに反映して」のたびに、下の手順で両方を更新する。
+- Cloudflare への反映は GitHub Actions（`.github/workflows/deploy-cloudflare.yml`）で行う。`main` への push を契機に、コミット済みの内容を既存の Cloudflare Pages プロジェクトへ公開する。GitHub の Secrets に `CLOUDFLARE_API_TOKEN`（Cloudflare Pages 編集権限）と `CLOUDFLARE_ACCOUNT_ID` が必要。設定後、Actions の実行結果と本番表示を確認する。失敗した場合は未反映として扱う。
 
 ## 2. 「ポータルに反映して」と言われたら
 
@@ -21,7 +21,7 @@
    - 手元のフォルダは別のブランチ（例: `git-github-lottie-illustrations`）で作業中のことがある。**ユーザーが開いているブランチや、コミットしていない変更には触らない。**
    - `origin/main` から一時的な worktree を作り、そこで変更を入れてコミットする。
 2. **GitHub に push する**（確認したブランチへ。通常は `main`）。
-3. **同じコミットを Cloudflare Pages に上げる**。手元の作業中のファイルではなく、push 済みのコミットから作る:
+3. **GitHub Actions が同じコミットを Cloudflare Pages に上げたことを確認する**。以下は障害時の手動復旧手順。手元の作業中のファイルではなく、push 済みのコミットから作る:
 
    ```bash
    cd C:/Users/owner/Desktop/knowledge-sorrounding-AI
