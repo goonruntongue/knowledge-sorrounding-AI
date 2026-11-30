@@ -1,0 +1,1 @@
+{"description":"静的アセット（画像・CSS・JS・フォント・メディア）は Functions を経由せず配信する。HTMLページと /auth/ /admin/ だけが Functions（ログイン判定）を通る。2026-11-30 の Functions 大量呼び出し対策。","exclude":["/*.png","/*.jpg","/*.jpeg","/*.gif","/*.webp","/*.svg","/*.ico","/*.avif","/*.css","/*.js","/*.woff","/*.woff2","/*.ttf","/*.otf","/*.mp4","/*.webm","/*.mp3","/*.wav","/*.m4a"],"include":["/*"],"version":1}

@@ -65,15 +65,17 @@ export const GATE_KEY = 'ksa-gate';
 // 各ページの <head> の先頭に入れる。この起動でまだ入口を通っていなければ、入口の画面へ送る
 // ただし、サイト内のページから新しいタブで開いた（練習帳など）ときは、もう入口を通った人なのでそのまま進む。
 // /auth/ からの移動（ログアウト直後など）は除く
-export const GATE_SCRIPT = `<meta name="color-scheme" content="light dark"><script>try{if(!sessionStorage.getItem('${GATE_KEY}')){var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&r.pathname.indexOf('/auth/')!==0){sessionStorage.setItem('${GATE_KEY}','1')}else{location.replace('/auth/start?next='+encodeURIComponent(location.pathname+location.search+location.hash))}}}catch(e){}</script>`;
+// 入口への移動は同じ起動の中で2回まで。記録がうまく残らない環境でも、入口とページのあいだを
+// 行ったり来たりし続けないための歯止め（2026-11-30 の Functions 大量呼び出し対策）
+export const GATE_SCRIPT = `<meta name="color-scheme" content="light dark"><script>try{if(!sessionStorage.getItem('${GATE_KEY}')){var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&r.pathname.indexOf('/auth/')!==0){sessionStorage.setItem('${GATE_KEY}','1')}else{var n=parseInt(sessionStorage.getItem('${GATE_KEY}-n')||'0',10);if(n<2){sessionStorage.setItem('${GATE_KEY}-n',String(n+1));location.replace('/auth/start?next='+encodeURIComponent(location.pathname+location.search+location.hash))}}}}catch(e){}</script>`;
 
 // 入口を通った記録を残してから、行き先へ進むボタン
 const passButton = (next, label, primary = true) => `<button type="button" class="btn${primary ? ' btn--primary' : ''}" data-pass="${esc(next)}">${label}</button>`;
-const PASS_SCRIPT = `<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-pass]');if(!b)return;try{sessionStorage.setItem('${GATE_KEY}','1')}catch(x){}location.replace(b.getAttribute('data-pass'))});</script>`;
+const PASS_SCRIPT = `<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-pass]');if(!b)return;try{sessionStorage.setItem('${GATE_KEY}','1');sessionStorage.removeItem('${GATE_KEY}-n')}catch(x){}location.replace(b.getAttribute('data-pass'))});</script>`;
 
 // 入口を通った記録を残して、行き先へ移るだけのページ（ログイン直後・ログアウト直後に使う）
 export function passThrough(next, { clear = false } = {}, headers = []) {
-  const action = clear ? `sessionStorage.removeItem('${GATE_KEY}')` : `sessionStorage.setItem('${GATE_KEY}','1')`;
+  const action = (clear ? `sessionStorage.removeItem('${GATE_KEY}')` : `sessionStorage.setItem('${GATE_KEY}','1')`) + `;sessionStorage.removeItem('${GATE_KEY}-n')`;
   const response = html(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>移動しています</title><script>try{${action}}catch(e){}location.replace(${JSON.stringify(next)})</script></head><body><p><a href="${esc(next)}">移動しています…</a></p></body></html>`);
   headers.forEach((value) => response.headers.append('Set-Cookie', value));
   return response;
