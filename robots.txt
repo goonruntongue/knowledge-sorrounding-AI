@@ -1,0 +1,8 @@
+# 検索エンジンや AI のクローラーに、公開しているガイドを読んでもらってよい（2026-11-30 にユーザーが決定）。
+# ログインの処理と管理画面だけは巡回しない。
+User-agent: *
+Allow: /
+Disallow: /auth/
+Disallow: /admin/
+
+Sitemap: https://knowledge-surrounding-ai.pages.dev/sitemap.xml
