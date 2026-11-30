@@ -1,0 +1,27 @@
+# このリポジトリに入れないもの（Codex / Claude Code 共通）
+# 編集用の元素材や個人の情報が写った画像は、リポジトリの外の
+# knowledge-sorrounding-AI-materials フォルダーに置く（AGENTS.md の「作業の始め方と終え方」）
+
+# 各ツールが自動で作るもの
+.wrangler/
+node_modules/
+__pycache__/
+*.pyc
+.hyperframes/
+about-deploy/.slides-build/
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# エージェントの手元の設定と、ローカル実行用の秘密の値
+.claude/
+.dev.vars
+.env
+
+# 編集用の元素材とバックアップ
+*.psd
+*.bk
+
+# 個人の情報が写った参考用スクリーンショット
+api/screenshot/
+ai-agents/for-simulator/
