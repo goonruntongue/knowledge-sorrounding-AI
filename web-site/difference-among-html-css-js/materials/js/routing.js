@@ -1,13 +1,18 @@
 // js
+// 教材ページ（web-site/index.html）から来たときだけ、URL に ?from=guide が付く。
+// そのときだけ「教材ページへ戻る」を出し、3 つの表示を切り替えても ?from=guide を引き継ぐ。
+// 直接開いたときやホーム画面のアプリ（start_url にクエリなし）では出さない。
+var FROM_GUIDE = /(?:^|[?&])from=guide(?:&|$)/.test(location.search);
+var KEEP_QUERY = FROM_GUIDE ? '?from=guide' : '';
 $('button#toHTML').on('click', function() {
-    location.href = "../start.html"
+    location.href = "../start.html" + KEEP_QUERY
 });
 
 $('button#toCSS').on('click', function() {
-    location.href = "./css.html"
+    location.href = "./css.html" + KEEP_QUERY
 });
 $('button#toJavascript').on('click', function() {
-    location.href = "./all.html"
+    location.href = "./all.html" + KEEP_QUERY
 });
 
 $('.logo').css({
@@ -30,8 +35,9 @@ $(document).on('keydown', function(e) {
     }
 })
 
-// 元の教材ページへ戻るボタン。PWA（アプリ表示）ではブラウザーの「戻る」が無いので、どの表示モードでも常に出しておく。
+// 元の教材ページへ戻るボタン（教材ページから来たときだけ）。
 ;(function() {
+    if (!FROM_GUIDE) return;
     var back = document.createElement('a');
     back.href = '../../index.html';
     back.textContent = '← 教材ページへ戻る';

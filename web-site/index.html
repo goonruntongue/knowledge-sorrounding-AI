@@ -80,7 +80,7 @@
   </div>
   <button id="toTop" type="button" aria-label="ページ上部へ戻る">↑</button>
   <div class="web-lab-dock"><p>HTML・CSS・JSの役割を、もっと画面で試してみよう</p><button class="launch-button" id="open-lab" type="button">練習を開く →</button></div>
-  <dialog id="lab-dialog" aria-labelledby="lab-dialog-title"><div class="modal-body"><div class="modal-head"><div><p class="eyebrow">SAFE LEARNING SIMULATOR</p><h2 id="lab-dialog-title">HTML・CSS・JSの違いを試そう</h2></div><button class="modal-close" id="close-lab" type="button" aria-label="閉じる">×</button></div><p>この練習はブラウザ内だけで動く学習用シミュレーターです。実際のファイルやアカウント、ネットワークには作用しません。</p><ol><li>HTMLで「何を表示するか」を切り替える</li><li>CSSで「どんな見た目にするか」を変える</li><li>JavaScriptで「どう動くか」を確かめる</li></ol><a href="difference-among-html-css-js/start.html">シミュレーターを始める →</a></div></dialog>
+  <dialog id="lab-dialog" aria-labelledby="lab-dialog-title"><div class="modal-body"><div class="modal-head"><div><p class="eyebrow">SAFE LEARNING SIMULATOR</p><h2 id="lab-dialog-title">HTML・CSS・JSの違いを試そう</h2></div><button class="modal-close" id="close-lab" type="button" aria-label="閉じる">×</button></div><p>この練習はブラウザ内だけで動く学習用シミュレーターです。実際のファイルやアカウント、ネットワークには作用しません。</p><ol><li>HTMLで「何を表示するか」を切り替える</li><li>CSSで「どんな見た目にするか」を変える</li><li>JavaScriptで「どう動くか」を確かめる</li></ol><a href="difference-among-html-css-js/start.html?from=guide">シミュレーターを始める →</a></div></dialog>
   <script>
     const toTop=document.getElementById('toTop');
     addEventListener('scroll',()=>toTop.classList.toggle('is-visible',scrollY>360),{passive:true});
