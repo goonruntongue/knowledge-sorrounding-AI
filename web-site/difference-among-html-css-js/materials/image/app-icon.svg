@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <!-- HTML / CSS / JS のちがいシミュレーターのアプリアイコン。以前の 128px の肉球アイコン（app-icon.png）を描き直したもの。
+       背景は四隅まで塗る（ホーム画面ではOSが角を丸める）。絵は中央 80% の範囲に収める -->
+  <title id="t">HTML・CSS・JSのちがい</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe4e4"/><stop offset="1" stop-color="#f2c9c9"/></linearGradient>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="430"><stop offset="0" stop-color="#5d5d5d"/><stop offset="1" stop-color="#474747"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g fill="url(#ink)">
+    <!-- 肉球の外形（指のふくらみと手のひら） -->
+    <circle cx="208" cy="172" r="66"/>
+    <circle cx="306" cy="172" r="66"/>
+    <circle cx="146" cy="244" r="60"/>
+    <circle cx="368" cy="250" r="60"/>
+    <ellipse cx="258" cy="290" rx="150" ry="112"/>
+  </g>
+  <g fill="url(#ink)" stroke="#f6d4d4" stroke-width="14" paint-order="stroke" stroke-linejoin="round">
+    <!-- 手前をまわる輪（肉球とのあいだに背景色のすき間をあける） -->
+    <path d="M78 352c-22 28-8 56 48 66 92 17 232-6 300-56 22-16 34-30 38-40-46 30-152 66-262 68-70 1-112-12-124-38z"/>
+  </g>
+  <g fill="#f7d6d6">
+    <ellipse cx="210" cy="168" rx="34" ry="40"/>
+    <ellipse cx="304" cy="168" rx="34" ry="40"/>
+    <ellipse cx="148" cy="244" rx="30" ry="36" transform="rotate(-18 148 244)"/>
+    <ellipse cx="366" cy="250" rx="30" ry="36" transform="rotate(18 366 250)"/>
+    <path d="M256 250c-34 0-58 30-82 58-18 21-20 42 2 50 22 8 50 10 80 10s58-2 80-10c22-8 20-29 2-50-24-28-48-58-82-58z"/>
+  </g>
+</svg>
